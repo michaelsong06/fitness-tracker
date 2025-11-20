@@ -1,0 +1,226 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Profile
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}
+
+{% block main %}
+    <div class="narrow">
+        <div class="container">
+            <div class="border-bottom p-1 mb-5">
+                <div class="row">
+                    <div class="col">
+                        <h1>{{ username }}</h1>
+                        <h6 class="text-muted pb-1">Your Profile</h6>
+                    </div>
+                    <div class="col pt-4" style="text-align:right">
+                        <a class="btn btn-secondary m-1" href="/logout">Log Out</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <table class="table table-dark table-bordered">
+                        <tbody>
+                            <tr>
+                                <td>Weight</td>
+                                <td>{{ weight }}</td>
+                            </tr>
+                            <tr>
+                                <td>Height</td>
+                                <td>{{ height }}</td>
+                            </tr>
+                            <tr>
+                                <td>Goals</td>
+                                <td>{{ reason }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div>
+                        <form action="/profile" method="post">
+                            <button class="btn btn-secondary w-100" style="height:60px" type="submit" name="update" value="1">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card bg-dark mx-auto mb-5" style="text-align: center; height: 580px;">
+                        <h5 class="card-header">View/Edit Weight/Height History</h5>
+                        <div class="card-body" style="height: 500px;">
+                            <div style="height: inherit; overflow: auto; border:5px solid black;">
+                                <div style="height:auto;">
+                                    <table class="table table-striped table-dark table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Entry</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <form action="/profile" method="post">
+                                            {% for entry in body_history %}
+                                                <tr>
+                                                    <td>{{ entry['date'] }}</td>
+                                                    <td>{{ entry['parameter'] }}</td>
+                                                    <td>{{ entry['new'] }}</td>
+                                                    <td>
+                                                        <button class="btn btn-secondary" type="submit" name="del-body" value="{{ entry['id'] }}">Delete Entry</button>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </form>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-dark mx-auto mb-5" style="text-align: center; height: 580px;">
+                        <h5 class="card-header">View/Edit Exercise History</h5>
+                        <div class="card-body" style="height: 500px;">
+                            <div style="height: inherit; overflow: auto; border:5px solid black;">
+                                <div style="height:auto;">
+                                    <table class="table table-striped table-dark table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Length</th>
+                                                <th>Calories</th>
+                                                <th>Extra Notes</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <form action="/profile" method="post">
+                                            {% for entry in exercise_history %}
+                                                <tr>
+                                                    <td>{{ entry['date'] }}</td>
+                                                    <td>{{ entry['type'] }}</td>
+                                                    <td>{{ entry['length'] }}</td>
+                                                    <td>{{ entry['calories'] }}</td>
+                                                    <td>{{ entry['notes'] }}</td>
+                                                    <td>
+                                                        <button class="btn btn-secondary" type="submit" name="del-exercise" value="{{ entry['id'] }}">Delete Entry</button>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </form>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="card bg-dark mx-auto mb-5" style="text-align: center; height: 580px;">
+                        <h5 class="card-header">View/Edit Food History</h5>
+                        <div class="card-body" style="height: 500px;">
+                            <div style="height: inherit; overflow: auto; border:5px solid black;">
+                                <div style="height:auto;">
+                                    <table class="table table-striped table-dark table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Name</th>
+                                                <th>Calories</th>
+                                                <th>Carbs</th>
+                                                <th>Proteins</th>
+                                                <th>Fats</th>
+                                                <th>Notes</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <form action="/profile" method="post">
+                                            {% for entry in food_history %}
+                                                <tr>
+                                                    <td>{{ entry['date'] }}</td>
+                                                    <td>{{ entry['type'] }}</td>
+                                                    <td>{{ entry['name'] }}</td>
+                                                    <td>{{ entry['calories'] }}</td>
+                                                    <td>{{ entry['carbs'] }}</td>
+                                                    <td>{{ entry['proteins'] }}</td>
+                                                    <td>{{ entry['fat'] }}</td>
+                                                    <td>{{ entry['notes'] }}</td>
+                                                    <td>
+                                                        <button class="btn btn-secondary" type="submit" name="del-food" value="{{ entry['id'] }}">Delete Entry</button>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </form>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="card bg-dark mx-auto mb-5" style="text-align: center; height: 580px;">
+                        <h5 class="card-header">Your Saved Exercises</h5>
+                        <div class="card-body" style="height: 500px;">
+                            <div style="height: inherit; overflow: auto; border:5px solid black;">
+                                <div style="height:auto;">
+                                    {% for exercises in exercise_saves %}
+                                    <div class="card bg-dark m-5 mx-5 border-light">
+                                        <h2 class="card-header">{{ exercises['name'] }}</h5>
+                                        <div class="card-body">
+                                            <h3 class="text-muted">Muscle Group: {{ exercises['muscle'] }}</h3>
+                                            <h6 class="text-muted">Difficulty: {{ exercises['difficulty'] }}</h6>
+                                            <div class="text-muted">Type: {{ exercises['type'] }}</div>
+                                            <p>Equipment Used: {{ exercises['equipment'] }}</p>
+                                            <p>{{ exercises['instructions'] }}</p>
+                                            <form action="/profile" method="post">
+                                                <button class="btn btn-secondary" type="submit" name="del-save-exercise" value="{{ exercises['name'] }}">Unsave</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-dark mx-auto mb-5" style="text-align: center; height: 580px;">
+                        <h5 class="card-header">Your Saved Meals</h5>
+                        <div class="card-body" style="height: 500px;">
+                            <div style="height: inherit; overflow: auto; border:5px solid black;">
+                                <div style="height:auto;">
+                                    {% for meals in meal_saves %}
+                                    <div class="card bg-dark m-5 mx-5 border-light">
+                                        <h2 class="card-header">{{ meals['name'] }}</h5>
+                                        <div class="card-body">
+                                            <h3 class="text-muted">{{ meals['servings'] }}</h3>
+                                            <p>Ingredients: {{ meals['ingredients'] }}</p>
+                                            <p>{{ meals['instructions'] }}</p>
+                                            <form action="/profile" method="post">
+                                                <button class="btn btn-secondary" type="submit" name="del-save-meals" value="{{ meals['name'] }}">Unsave</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

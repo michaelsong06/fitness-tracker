@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Exercise
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}
+
+{% block main %}
+    <h1>Add Exercise Update</h1><br>
+    <form action="/exercise" method="post">
+        <div class="form-floating mb-3 w-25 mx-auto">
+            <input type="text" class="form-control" id="floatingInput1" name="type" placeholder="Enter Type" required>
+            <label for="floatingInput1">Form of Exercise (required)</label>
+        </div>
+        <div class="form-floating mb-3 w-25 mx-auto">
+            <input type="time" class="form-control" id="floatingInput2" name="length" required>
+            <label for="floatingInput2">Length of Exercise (required)</label>
+        </div>
+        <div class="form-floating mb-3 w-25 mx-auto">
+            <input type="date" class="form-control" id="floatingInput3" name="date" placeholder="Select Date" required>
+            <label for="floatingInput3">Select Date (required)</label>
+        </div>
+        <div class="form-floating mb-3 w-25 mx-auto">
+            <input type="text" class="form-control" id="floatingInput4" name="calories" placeholder="Enter calories">
+            <label for="floatingInput1">Calories Burnt (kcal) (optional)</label>
+        </div>
+        <div class="form-floating mb-3 w-25 mx-auto">
+            <textarea class="form-control" placeholder="Additional Notes" id="floatingTextarea1" name="notes" style="height: 200px"></textarea>
+            <label for="floatingTextarea1">Additional Notes (optional)</label>
+        </div>
+        <button class="btn btn-secondary" type="submit">Add Exercise Update</button>
+    </form>
+{% endblock %}

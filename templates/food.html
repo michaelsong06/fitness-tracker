@@ -1,0 +1,265 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Food
+{% endblock %}
+
+{% block script %}
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+        let meal = document.querySelectorAll('.meal');
+        for (let i = 0; i < meal.length; i++){
+            meal[i].addEventListener('click', function(){
+                document.querySelector('.all-fill').hidden = false;
+                if (meal[i].id == 'breakfast'){
+                    document.getElementById('breakfast-fill').hidden = false;
+                    document.getElementById('lunch-fill').hidden = true;
+                    document.getElementById('dinner-fill').hidden = true;
+                    document.getElementById('snacks-fill').hidden = true;
+                }
+                if (meal[i].id == 'lunch'){
+                    document.getElementById('breakfast-fill').hidden = true;
+                    document.getElementById('lunch-fill').hidden = false;
+                    document.getElementById('dinner-fill').hidden = true;
+                    document.getElementById('snacks-fill').hidden = true;
+                }
+                if (meal[i].id == 'dinner'){
+                    document.getElementById('breakfast-fill').hidden = true;
+                    document.getElementById('lunch-fill').hidden = true;
+                    document.getElementById('dinner-fill').hidden = false;
+                    document.getElementById('snacks-fill').hidden = true;
+                }
+                if (meal[i].id == 'snacks'){
+                    document.getElementById('breakfast-fill').hidden = true;
+                    document.getElementById('lunch-fill').hidden = true;
+                    document.getElementById('dinner-fill').hidden = true;
+                    document.getElementById('snacks-fill').hidden = false;
+                }
+            });
+        };
+    });
+</script>
+{% endblock %}
+
+{% block main %}
+    <div class="mb-5">
+        <h1>Update your meal tracker:</h1>
+    </div>
+    <div class="row px-5 mb-5">
+        <div class="col">
+            <div class="card meal-card bg-dark border-dark">
+                <img src="static/breakfast.jpg" class="card-img-top" alt="breakfast">
+                <div class="card-body">
+                    <h5 class="card-title">Breakfast</h5>
+                    <p class="card-text">Add a breakfast meal entry</p>
+                    <a href="#" class="btn btn-primary meal" id="breakfast">Select</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card meal-card bg-dark border-dark">
+                <img src="static/lunch.jpg" class="card-img-top" alt="lunch">
+                <div class="card-body">
+                    <h5 class="card-title">Lunch</h5>
+                    <p class="card-text">Add a lunch meal entry</p>
+                    <a href="#" class="btn btn-primary meal" id="lunch">Select</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card meal-card bg-dark border-dark">
+                <img src="static/dinner.jpg" class="card-img-top" alt="dinner">
+                <div class="card-body">
+                    <h5 class="card-title">Dinner</h5>
+                    <p class="card-text">Add a dinner meal entry</p>
+                    <a href="#" class="btn btn-primary meal" id="dinner">Select</a>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card meal-card bg-dark border-dark">
+                <img src="static/snacks.jpg" class="card-img-top" alt="snacks">
+                <div class="card-body">
+                    <h5 class="card-title">Extras/Snacks</h5>
+                    <p class="card-text">Add an extras/snacking entry</p>
+                    <a href="#" class="btn btn-primary meal" id="snacks">Select</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="card all-fill bg-dark" hidden>
+        <div class="card-body" id="breakfast-fill" hidden>
+            <div class="mb-4">
+                <h2>Breakfast Entry</h2>
+            </div>
+            <form action="/food" method="post">
+                <select name="meal-type" hidden>
+                    <option value="breakfast" selected></option>
+                </select>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="text" class="form-control" id="floatingInput1" name="dish" placeholder="Enter name of dish" required>
+                    <label for="floatingInput1">Name of Dish (required)</label>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="date" class="form-control" id="floatingInput2" name="date" placeholder="Select Date" required>
+                    <label for="floatingInput2">Select Date (required)</label>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="text" class="form-control" id="floatingInput3" name="calories" placeholder="Enter Calories">
+                    <label for="floatingInput3">Calories (kcal) (optional)</label>
+                </div>
+                <div class="row g-3 mx-auto w-50">
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput4" name="carbs" placeholder="Enter carbs">
+                        <label for="floatingInput4">Carbs (g) (optional)</label>
+                    </div>
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput5" name="protein" placeholder="Enter proteins">
+                        <label for="floatingInput5">Protein (g) (optional)</label>
+                    </div>
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput6" name="fat" placeholder="Enter fat">
+                        <label for="floatingInput6">Fat (g) (optional)</label>
+                    </div>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <textarea class="form-control" placeholder="Additional Notes" id="floatingTextarea1" name="notes" style="height: 200px"></textarea>
+                    <label for="floatingTextarea1">Additional Notes (optional)</label>
+                </div>
+                <button class="btn btn-lg btn-secondary" type="submit">Add Breakfast Entry</button>
+            </form>
+        </div>
+
+
+        <div class="card-body" id="lunch-fill" hidden>
+            <div class="mb-4">
+                <h2>Lunch Entry</h2>
+            </div>
+            <form action="/food" method="post">
+                <select name="meal-type" hidden>
+                    <option value="lunch" selected></option>
+                </select>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="text" class="form-control" id="floatingInput1" name="dish" placeholder="Enter name of dish" required>
+                    <label for="floatingInput1">Name of Dish (required)</label>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="date" class="form-control" id="floatingInput2" name="date" placeholder="Select Date" required>
+                    <label for="floatingInput2">Select Date (required)</label>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="text" class="form-control" id="floatingInput3" name="calories" placeholder="Enter Calories">
+                    <label for="floatingInput3">Calories (kcal) (optional)</label>
+                </div>
+                <div class="row g-3 mx-auto w-50">
+                    <div class="col-4 form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput4" name="carbs" placeholder="Enter carbs">
+                        <label for="floatingInput4">Carbs (g) (optional)</label>
+                    </div>
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput5" name="protein" placeholder="Enter proteins">
+                        <label for="floatingInput5">Protein (g) (optional)</label>
+                    </div>
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput6" name="fat" placeholder="Enter fat">
+                        <label for="floatingInput6">Fat (g) (optional)</label>
+                    </div>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <textarea class="form-control" placeholder="Additional Notes" id="floatingTextarea1" name="notes" style="height: 200px"></textarea>
+                    <label for="floatingTextarea1">Additional Notes (optional)</label>
+                </div>
+                <button class="btn btn-lg btn-secondary" type="submit">Add Lunch Entry</button>
+            </form>
+        </div>
+
+
+        <div class="card-body" id="dinner-fill" hidden>
+            <div class="mb-4">
+                <h2>Dinner Entry</h2>
+            </div>
+            <form action="/food" method="post">
+                <select name="meal-type" hidden>
+                    <option value="dinner" selected></option>
+                </select>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="text" class="form-control" id="floatingInput1" name="dish" placeholder="Enter name of dish" required>
+                    <label for="floatingInput1">Name of Dish (required)</label>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="date" class="form-control" id="floatingInput2" name="date" placeholder="Select Date" required>
+                    <label for="floatingInput2">Select Date (required)</label>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="text" class="form-control" id="floatingInput3" name="calories" placeholder="Enter Calories">
+                    <label for="floatingInput3">Calories (kcal) (optional)</label>
+                </div>
+                <div class="row g-3 mx-auto w-50">
+                    <div class="col-4 form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput4" name="carbs" placeholder="Enter carbs">
+                        <label for="floatingInput4">Carbs (g) (optional)</label>
+                    </div>
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput5" name="protein" placeholder="Enter proteins">
+                        <label for="floatingInput5">Protein (g) (optional)</label>
+                    </div>
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput6" name="fat" placeholder="Enter fat">
+                        <label for="floatingInput6">Fat (g) (optional)</label>
+                    </div>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <textarea class="form-control" placeholder="Additional Notes" id="floatingTextarea1" name="notes" style="height: 200px"></textarea>
+                    <label for="floatingTextarea1">Additional Notes (optional)</label>
+                </div>
+                <button class="btn btn-lg btn-secondary" type="submit">Add Dinner Entry</button>
+            </form>
+        </div>
+
+
+        <div class="card-body" id="snacks-fill" hidden>
+            <div class="mb-4">
+                <h2>Extras/Snacks Entry</h2>
+            </div>
+            <form action="/food" method="post">
+                <select name="meal-type" hidden>
+                    <option value="snacks" selected></option>
+                </select>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="text" class="form-control" id="floatingInput1" name="dish" placeholder="Enter name of dish" required>
+                    <label for="floatingInput1">Name of Snack (required)</label>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="date" class="form-control" id="floatingInput2" name="date" placeholder="Select Date" required>
+                    <label for="floatingInput2">Select Date (required)</label>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <input type="text" class="form-control" id="floatingInput3" name="calories" placeholder="Enter Calories">
+                    <label for="floatingInput3">Calories (kcal) (optional)</label>
+                </div>
+                <div class="row g-3 mx-auto w-50">
+                    <div class="col-4 form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput4" name="carbs" placeholder="Enter carbs">
+                        <label for="floatingInput4">Carbs (g) (optional)</label>
+                    </div>
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput5" name="protein" placeholder="Enter proteins">
+                        <label for="floatingInput5">Protein (g) (optional)</label>
+                    </div>
+                    <div class="col form-floating mb-3">
+                        <input type="text" class="form-control" id="floatingInput6" name="fat" placeholder="Enter fat">
+                        <label for="floatingInput6">Fat (g) (optional)</label>
+                    </div>
+                </div>
+                <div class="form-floating mb-3 w-50 mx-auto">
+                    <textarea class="form-control" placeholder="Additional Notes" id="floatingTextarea1" name="notes" style="height: 200px"></textarea>
+                    <label for="floatingTextarea1">Additional Notes (optional)</label>
+                </div>
+                <button class="btn btn-lg btn-secondary" type="submit">Add Extras/Snacks Entry</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

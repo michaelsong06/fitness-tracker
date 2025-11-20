@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+<section>
+    <div class="login-box">
+        <h2 class="pt-5 pb-3">Register</h2>
+        <form action="/register" method="post">
+            <div class="form-floating mb-3 w-75 mx-auto">
+                <input autocomplete="off" autofocus type="text" class="form-control" id="username" name="username" placeholder="Username" required>
+                <label for="username">Username</label>
+            </div>
+            <div class="form-floating mb-2 w-75 mx-auto">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                <label for="password">Password</label>
+                <div id="passwordHelpBlock" class="form-text text">
+                    Your password must be at least 8 characters long and contain at least 4 special characters/numbers.
+                  </div>
+            </div>
+            <div class="form-floating mb-4 w-75 mx-auto">
+                <input type="password" class="form-control" id="confirmation" name="confirmation" placeholder="Password" required>
+                <label for="confirmation">Confirm Password</label>
+            </div>
+            <button class="btn btn-secondary mb-4" type="submit">Register Account</button>
+        </form>
+        <p class="pb-4">Already got an account? <a href="/login" alt="Log in">Log In</a></p>
+    </div>
+</section>
+{% endblock %}

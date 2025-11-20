@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Discover
+{% endblock %}
+
+{% block script %}
+{% endblock %}
+
+{% block main %}
+    <div class="pb-2 mb-5 border-bottom">
+        <h1 class="pb-2">Discover</h1>
+        <h4 class="mb-5">Check out some useful tips and information, courtesy of <a href="https://api-ninjas.com/" target="_blank">API Ninjas</a></h4>
+    </div>
+    <div class="card bg-dark m-5 mb-3 w-50 mx-auto">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="static/gymdiscover.jpg" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title p-3">Discover Exercises</h5>
+                    <form action="/discover" method="post">
+                        <div class="form-floating mb-3 w-75 mx-auto">
+                            <input type="text" autofocus autocomplete="off" class="form-control exercise" id="name-exercise" name="name-exercise" placeholder="Enter Name">
+                            <label for="name">Name of Exercise - Type Keywords</label>
+                        </div>
+                        <div class="form-floating mb-3 w-75 mx-auto">
+                            <input type="text" autocomplete="off" class="form-control exercise" id="muscle-exercise" name="muscle-exercise" placeholder="Enter Muscle">
+                            <label for="name">Muscle Group - Type Keywords</label>
+                        </div>
+                        <div class="form-floating mb-4 w-75 mx-auto">
+                            <select class="form-select exercise" id="difficulty-exercise" name="difficulty-exercise">
+                                <option selected value="">Select a difficulty</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                            <label for="difficulty">Exercise Difficulty</label>
+                        </div>
+                        <button class="btn btn-secondary exercise_submit" type="submit">Search for Exercises</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card bg-dark m-5 mb-5 w-50 mx-auto">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <img src="static/mealsdiscover.jpg" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title p-3">Discover Meal Recipes</h5>
+                    <form action="/discover" method="post">
+                        <div class="form-floating mb-4 w-75 mx-auto">
+                            <input type="text" autofocus autocomplete="off" class="form-control exercise" id="name-meals" name="name-meals" placeholder="Enter Name" required>
+                            <label for="name">Name of Meal - Type Keywords</label>
+                        </div>
+                        <button class="btn btn-secondary meals_submit" type="submit">Search for Recipes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="card-footer">
+        <p>Couldn't find what you were looking for? Try using clearer keywords or consult API Ninja's exercise documentation.</p>
+    </div>
+
+{% endblock %}

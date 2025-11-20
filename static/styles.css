@@ -1,0 +1,91 @@
+/* Size for brand */
+nav .navbar-brand
+{
+    font-size: xx-large;
+    transition: 100ms linear;
+}
+
+nav .navbar-brand:hover {
+    transform: scale(1.1);
+}
+
+/* Colors for brand */
+nav .navbar-brand .blue
+{
+    color: #537fbe;
+}
+nav .navbar-brand .red
+{
+    color: #ea433b;
+}
+nav .navbar-brand .yellow
+{
+    color: #f5b82e;
+}
+nav .navbar-brand .green
+{
+    color: #2e944b;
+}
+
+body {
+    background-color: #101010;
+}
+
+h1, h2, h3, h4, h5, h6, p{
+    color: #AAAAAA;
+}
+
+.page-text {
+    color: #AAAAAA;
+}
+
+.card-img {
+    height: 250px;
+}
+
+.card-img-top {
+    overflow: hidden;
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: 30px;
+}
+
+.meal-card {
+    transition: 200ms linear;
+}
+
+.meal-card:hover {
+    transform: scale(1.02);
+}
+
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 50vh;
+}
+
+.login-box {
+    position: relative;
+    width: 400px;
+    height: auto;
+    background: transparent;
+    backdrop-filter: blur(20px);
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 20px;
+}
+
+.index {
+    vertical-align: middle;
+}
+
+.narrow {
+    width: 1000px;
+    margin: auto;
+    text-align:left;
+}

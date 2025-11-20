@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Discover
+{% endblock %}
+
+{% block script %}
+{% endblock %}
+
+{% block main %}
+    <div class="pb-2 mb-5 border-bottom">
+        <h1 class="pb-2">Discover</h1>
+        <h4 class="mb-5">Here are some exercises that might be of interest to you:</h4>
+    </div>
+    <div>
+        {% if nothing %}
+            <div>
+                <p>Sorry, there seem to be no exercises that return from your search.</p>
+                <a class="btn btn-secondary m-1" href="/discover">Return to Discover</a>
+            </div>
+        {% else %}
+            {% for exercise in exercises %}
+                <div class="card bg-dark m-5 w-50 mx-auto">
+                    <h2 class="card-header">{{ exercise['name'] }}</h5>
+                    <div class="card-body">
+                        <h3 class="text-muted">Muscle Group: {{ exercise['muscle'] }}</h3>
+                        <h6 class="text-muted">Difficulty: {{ exercise['difficulty'] }}</h6>
+                        <div class="text-muted">Type: {{ exercise['type'] }}</div>
+                        <p>Equipment Used: {{ exercise['equipment'] }}</p>
+                        <p>{{ exercise['instructions'] }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <form action="/discover" method="post">
+                            <button class="btn btn-secondary" type="submit" name="save-exercise" value="{{ exercise['name'] }}">Save Exercise</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+    </div>
+
+{% endblock %}

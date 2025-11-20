@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Set Up Profile
+{% endblock %}
+
+{% block script %}
+
+{% endblock %}
+
+{% block main %}
+    <h1>Set up your new profile:</h1><br>
+    <form action="/setup" method="post">
+        <div class="form-floating mb-3 w-25 mx-auto">
+            <input type="text" class="form-control" id="floatingInput1" name="weight" placeholder="Enter Weight" required>
+            <label for="floatingInput1">Weight (kg)</label>
+        </div>
+        <div class="form-floating mb-3 w-25 mx-auto">
+            <input type="text" class="form-control" id="floatingInput2" name="height" placeholder="Enter Height" required>
+            <label for="floatingInput2">Height (cm)</label>
+        </div>
+        <select class="form-select mb-3 w-25 mx-auto" name="reason" required>
+            <option disabled selected>Select Reason</option>
+            <option value="Lose Weight">Lose weight</option>
+            <option value="Get Fit">Get fit</option>
+            <option value="Improve Lifestyle">Improve lifestyle</option>
+            <option value="Other">Other</option>
+        </select>
+        <button class="btn btn-secondary" type="submit">Create Profile</button>
+    </form>
+    <br>
+    <p>We will not share your details with 3rd parties.</p>
+{% endblock %}
